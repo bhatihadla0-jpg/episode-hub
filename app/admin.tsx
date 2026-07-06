@@ -33,7 +33,7 @@ import { sendNewEpisodeNotification } from '@/lib/notifications';
 import { Colors, Spacing, FontSizes, BorderRadius, ADMIN_PIN } from '@/constants/theme';
 import { Button, Input, Modal, EpisodeRow } from '@/components';
 
-const PIN_LENGTH = 6;
+const PIN_LENGTH = 4;
 
 export default function AdminScreen() {
   const router = useRouter();
@@ -601,11 +601,17 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter-Bold',
   },
   hiddenInput: {
-    position: 'absolute',
-    opacity: 0,
-    width: 1,
-    height: 1,
-  },
+  position: 'absolute',
+  opacity: Platform.OS === 'web' ? 1 : 0,
+  width: Platform.OS === 'web' ? 220 : 1,
+  height: Platform.OS === 'web' ? 50 : 1,
+  zIndex: Platform.OS === 'web' ? 100 : -1,
+  borderWidth: Platform.OS === 'web' ? 1 : 0,
+  borderColor: '#666',
+  color: '#fff',
+  textAlign: 'center',
+  fontSize: 22,
+},
   pinErrorContainer: {
     flexDirection: 'row',
     alignItems: 'center',
